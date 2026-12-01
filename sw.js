@@ -1,5 +1,5 @@
 // Service worker: la app funciona sin conexión después de la primera visita.
-const VERSION = 'carlitos-acceso-v3';
+const VERSION = 'carlitos-acceso-v4';
 const ARCHIVOS = [
   './',
   'index.html',
@@ -10,8 +10,7 @@ const ARCHIVOS = [
   'app/js/banco.js',
   'app/js/ui.js',
   'app/js/juegos.js',
-  'app/fuentes/instrument-sans.woff2',
-  'app/fuentes/instrument-serif.woff2',
+  'app/fuentes/nunito.woff2',
   'app/iconos/icono.svg',
   'app/iconos/icono-180.png',
   'app/iconos/icono-192.png',
