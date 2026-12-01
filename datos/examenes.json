@@ -1,0 +1,65 @@
+{
+  "nota": "Estructura de cada examen según docs/examen.md. 'confirmado: false' marca supuestos de la app, no datos oficiales.",
+  "materias": [
+    { "nombre": "Biología", "prefijo": "BIO", "minimo": 25, "temas": ["Célula y orgánulos", "ADN, ARN y síntesis de proteínas", "Genética mendeliana", "Metabolismo celular", "Evolución y biomas", "Sistema musculoesquelético", "Sistema nervioso", "Sistemas cardiovascular y respiratorio", "Anatomía: planos y terminología"] },
+    { "nombre": "Química", "prefijo": "QUI", "minimo": 22, "temas": ["pH y fluidos corporales", "Biomoléculas", "Química orgánica y fármacos", "Nomenclatura inorgánica", "Estequiometría y soluciones", "Estructura atómica y tabla periódica", "Enlace químico"] },
+    { "nombre": "Física", "prefijo": "FIS", "minimo": 20, "temas": ["Cinemática", "Dinámica y leyes de Newton", "Palancas y torque en el cuerpo", "Trabajo, energía y potencia", "Ondas y electricidad básica"] },
+    { "nombre": "Matemática", "prefijo": "MAT", "minimo": 25, "temas": ["Aritmética y porcentajes", "Álgebra y ecuaciones", "Sistemas de ecuaciones y matrices", "Funciones y progresiones", "Trigonometría y geometría analítica", "Estadística y probabilidad"] },
+    { "nombre": "Lengua y Literatura", "prefijo": "LEN", "minimo": 30, "temas": ["Comprensión lectora", "Gramática y ortografía", "Semántica", "Propiedades del texto y párrafo", "Literatura universal", "Literatura ecuatoriana", "Comunicación oral"] },
+    { "nombre": "Ciencias Sociales", "prefijo": "SOC", "minimo": 20, "temas": ["Historia del Ecuador", "Historia universal", "Geografía del Ecuador", "Ciudadanía y Constitución", "Economía y sociedad", "Filosofía"] },
+    { "nombre": "Inglés", "prefijo": "ING", "minimo": 20, "temas": ["Vocabulary", "Grammar", "Reading comprehension", "Functional language"] },
+    { "nombre": "Formación Integral", "prefijo": "FOR", "minimo": 20, "temas": ["Comprensión crítica", "Razonamiento lógico y argumentos", "Ciencia, ética y emprendimiento"] },
+    { "nombre": "Razonamiento numérico", "prefijo": "RNU", "minimo": 20, "temas": ["Operaciones y símbolos", "Ecuaciones simples", "Problemas aplicados", "Relaciones numéricas y proporciones"] },
+    { "nombre": "Razonamiento lógico", "prefijo": "RLO", "minimo": 20, "temas": ["Series numéricas", "Series de letras y palabras", "Patrones", "Ordenamiento y relación"] },
+    { "nombre": "Aptitud verbal", "prefijo": "AVE", "minimo": 20, "temas": ["Analogías", "Sinónimos y antónimos", "Categorización", "Inferencias", "Refranes"] },
+    { "nombre": "Atención y concentración", "prefijo": "ATE", "minimo": 20, "temas": ["Discriminación visual", "Búsqueda de iguales", "Conteo rápido", "Memoria y secuencias"] }
+  ],
+  "examenes": [
+    {
+      "id": "UTA",
+      "universidad": "Universidad Técnica de Ambato",
+      "ciudad": "Ambato",
+      "nombre": "Evaluación por Campo Específico de Conocimiento (subtemario SAL)",
+      "minutos": 90,
+      "escala": 1000,
+      "confirmado": true,
+      "secciones": [
+        { "nombre": "Biología", "preguntas": 20, "materias": ["Biología"] },
+        { "nombre": "Química aplicada a la salud", "preguntas": 20, "materias": ["Química"] },
+        { "nombre": "Inglés A2", "preguntas": 7, "materias": ["Inglés"] },
+        { "nombre": "Formación Integral", "preguntas": 3, "materias": ["Formación Integral"] }
+      ]
+    },
+    {
+      "id": "UEB",
+      "universidad": "Universidad Estatal de Bolívar",
+      "ciudad": "Guaranda",
+      "nombre": "Evaluación de habilidades y conocimientos generales (guía 2025)",
+      "minutos": 120,
+      "escala": 100,
+      "confirmado": true,
+      "secciones": [
+        { "nombre": "Matemática", "preguntas": 25, "materias": ["Matemática"] },
+        { "nombre": "Ciencias Naturales", "preguntas": 25, "materias": ["Biología", "Química", "Física"] },
+        { "nombre": "Lengua y Literatura", "preguntas": 30, "materias": ["Lengua y Literatura"] },
+        { "nombre": "Ciencias Sociales", "preguntas": 20, "materias": ["Ciencias Sociales"] }
+      ]
+    },
+    {
+      "id": "UNACH",
+      "universidad": "Universidad Nacional de Chimborazo",
+      "ciudad": "Riobamba",
+      "nombre": "Evaluación general de competencias",
+      "minutos": 90,
+      "escala": 100,
+      "confirmado": false,
+      "supuesto": "80 preguntas y 90 minutos están confirmados; el reparto de 20 por área y la escala sobre 100 son supuestos de la app.",
+      "secciones": [
+        { "nombre": "Razonamiento numérico", "preguntas": 20, "materias": ["Razonamiento numérico"] },
+        { "nombre": "Razonamiento lógico", "preguntas": 20, "materias": ["Razonamiento lógico"] },
+        { "nombre": "Aptitud verbal", "preguntas": 20, "materias": ["Aptitud verbal"] },
+        { "nombre": "Atención y concentración", "preguntas": 20, "materias": ["Atención y concentración"] }
+      ]
+    }
+  ]
+}
