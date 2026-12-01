@@ -1,5 +1,5 @@
 // Service worker: la app funciona sin conexión después de la primera visita.
-const VERSION = 'carlitos-acceso-v2';
+const VERSION = 'carlitos-acceso-v3';
 const ARCHIVOS = [
   './',
   'index.html',
@@ -21,7 +21,10 @@ const ARCHIVOS = [
 ];
 
 self.addEventListener('install', (ev) => {
-  ev.waitUntil(caches.open(VERSION).then((c) => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
+  // cache: 'reload' evita copiar archivos viejos de la caché HTTP al instalar una versión nueva.
+  ev.waitUntil(caches.open(VERSION)
+    .then((c) => c.addAll(ARCHIVOS.map((u) => new Request(u, { cache: 'reload' }))))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (ev) => {
