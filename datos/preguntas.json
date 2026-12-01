@@ -1916,8 +1916,8 @@
       "$115"
     ],
     "correcta": 0,
-    "explicacion": "Ingresos: 50 × $1,50 = $75. Ganancia = ingresos − gastos = $75 − $40 = $35. Los $75 son solo los ingresos, los $40 son solo los gastos, y los $115 salen de sumar ingresos y gastos, que no tiene sentido.",
-    "errorComun": "Truco: ganancia = ingresos − costos. Calcula primero lo que entró y luego resta lo que gastaste.",
+    "explicacion": "Piensa en un puesto de jugos. Ingresos: el dinero que entra por lo que vendes. Gastos: el dinero que sale para poder vender (frutas, leche, vasos). Ganancia: lo que te queda después de pagar los gastos.\n1. Daniela vende 50 batidos y cada uno cuesta $1,50.\n2. Para saber cuánto dinero entró, multiplicas: 50 × $1,50 = $75 (ingresos).\n3. Pero gastó $40, y ese dinero ya no es suyo.\n4. Para saber cuánto le queda, restas: $75 − $40 = $35 (ganancia).\nPor qué fallan las otras: $75 es lo que entró, pero olvida restar los gastos. $40 es solo lo que gastó: confunde lo que sale con lo que queda. $115 suma ingresos y gastos, como si los gastos fueran dinero que entra, cuando en realidad sale.",
+    "errorComun": "Regla: ganancia = lo que entra − lo que sale. Primero multiplica para saber cuánto entró; después resta lo que gastaste. Practica: vendes 40 empanadas a $2,50 y los ingredientes cuestan $55. Solución: 40 × $2,50 = $100; $100 − $55 = $45 de ganancia.",
     "fuente": "original"
   },
   {

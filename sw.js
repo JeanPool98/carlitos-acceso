@@ -1,5 +1,5 @@
 // Service worker: la app funciona sin conexión después de la primera visita.
-const VERSION = 'carlitos-acceso-v4';
+const VERSION = 'carlitos-acceso-v5';
 const ARCHIVOS = [
   './',
   'index.html',

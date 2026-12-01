@@ -211,6 +211,7 @@ body.enfoque .vista { padding-top: env(safe-area-inset-top); }
 .msj.mal { color: var(--negative); }
 .explica, .error-comun { border-radius: var(--radius-card); padding: var(--pad); display: grid; gap: 6px; animation: sube .26s var(--ease-out); }
 .explica { background: var(--surface); }
+.explica p { white-space: pre-line; }
 .error-comun { background: var(--pill-warning-bg); color: var(--pill-warning-ink); box-shadow: inset 0 0 0 1px var(--pill-warning-line); }
 .explica-tit { font-size: .8125rem; font-weight: 600; display: flex; align-items: center; gap: 6px; }
 .pie-fijo {
