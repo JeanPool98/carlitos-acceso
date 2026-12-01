@@ -63,7 +63,10 @@ with sync_playwright() as p:
     pg.goto(URL)
     pg.wait_for_load_state('networkidle')
     expect(pg.locator('h1')).to_contain_text('Carlitos')
-    ok('Inicio carga con el saludo')
+    pg.screenshot(path=str(CAPTURAS / '0-primer-uso.png'))
+    pg.get_by_role('button', name='Hacer el diagnóstico').click()
+    expect(pg.locator('.enunciado')).to_be_visible()
+    ok('Inicio carga con el saludo y el diagnóstico de primer uso arranca')
 
     # ---------- Entrenar con un fallo ----------
     pg.goto(URL + '#/entrenar/UTA')

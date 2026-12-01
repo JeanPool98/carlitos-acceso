@@ -124,6 +124,13 @@ body.enfoque .vista { padding-top: env(safe-area-inset-top); }
 .carril-uni { font-weight: 400; color: var(--muted); }
 .carril-cifra { display: grid; gap: 2px; }
 .carril-cifra .kpi-val { font-size: 2rem; } /* 32 */
+.carril-vacio { font-size: 1.125rem; font-weight: 600; }
+.bienvenida { background: var(--lane-UTA); gap: 14px; }
+.bienvenida-tit { font: 400 1.625rem/1.15 var(--serif); }
+.pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pasos li { display: flex; gap: 10px; align-items: flex-start; font-size: 1rem; }
+.pasos .ico { margin-top: 3px; color: var(--accent); }
+.barra.fina { height: 4px; margin-top: 6px; }
 .carril-acciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
 .barra { height: 8px; border-radius: 999px; background: var(--track); overflow: hidden; }
 .barra > span { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform .6s var(--ease-out); }

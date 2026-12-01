@@ -97,7 +97,7 @@ function saludo() {
   const racha = E.rachaActual();
   const vistas = E.totales().vistas;
   let linea;
-  if (!vistas) linea = 'Empieza con una sesión corta de 10 preguntas.';
+  if (!vistas) linea = 'Vamos paso a paso hacia Fisioterapia.';
   else if (rep) linea = `Hoy tienes ${plural(rep, 'repaso pendiente', 'repasos pendientes')}.`;
   else if (racha && E.estado().racha.ultimo !== E.hoy()) linea = `Tu racha va por ${plural(racha, 'día', 'días')}. Practica hoy para no perderla.`;
   else if (racha) linea = `Racha de ${plural(racha, 'día', 'días')}. Hoy no tienes repasos.`;
@@ -120,7 +120,15 @@ function pantallaInicio() {
       h('h1.saludo-h1', titulo),
       h('p.saludo-linea', linea),
       h('p.meta', fecha)),
-    h('div.kpis', { role: 'list' },
+    t.vistas ? null : h('div.panel.bienvenida',
+      h('h2.bienvenida-tit', 'Empieza aquí'),
+      h('p', 'Vas a preparar tres exámenes distintos. Haz primero un diagnóstico corto: 10 preguntas mezcladas de los tres. Así la app sabe dónde estás.'),
+      h('ul.pasos',
+        h('li', icono('entrenar', 18), h('span', h('strong', 'Entrenar:'), ' practicas por materia y ves la explicación cuando fallas.')),
+        h('li', icono('simulacro', 18), h('span', h('strong', 'Simulacro:'), ' el examen completo de cada universidad, con su tiempo real.')),
+        h('li', icono('juegos', 18), h('span', h('strong', 'Juegos:'), ' práctica rápida que suma XP y mantiene tu racha.'))),
+      h('button.btn.primario.ancho', { type: 'button', onclick: diagnostico }, 'Hacer el diagnóstico')),
+    !t.vistas ? null : h('div.kpis', { role: 'list' },
       kpi('Racha', plural(E.rachaActual(), 'día', 'días'), `Mejor: ${E.estado().racha.mejor}`),
       kpi('XP', E.estado().xp.toLocaleString('es-EC'), `+${E.xpHoy()} hoy`),
       kpi('Repasos hoy', String(rep), rep ? 'Vuelven las que fallaste' : 'Al día'),
@@ -130,6 +138,18 @@ function pantallaInicio() {
     h('h2.seccion', 'Tus tres exámenes'),
     h('div.carriles', B.examenes.map(carril)),
   );
+}
+
+/** Diagnóstico inicial: preguntas fáciles y medias repartidas entre los tres exámenes. */
+function diagnostico() {
+  const porExamen = B.examenes.map((ex) => barajar(preguntasDe(ex).filter((p) => p.dificultad <= 2)));
+  const elegidas = [];
+  for (let k = 0; elegidas.length < 10; k++) {
+    const lista = porExamen[k % porExamen.length];
+    const p = lista.pop();
+    if (p && !elegidas.includes(p)) elegidas.push(p);
+  }
+  iniciarSesion(elegidas, 'Diagnóstico');
 }
 
 function kpi(etiqueta, valor, nota) {
@@ -143,9 +163,9 @@ function carril(ex) {
     h('div.carril-cab',
       h('h3.carril-nombre', ex.id, h('span.carril-uni', ` · ${ex.universidad}`)),
       h('p.meta', `${totalPreguntas(ex)} preguntas · ${ex.minutos} min · ${ex.ciudad}`)),
-    h('div.carril-cifra',
-      h('span.kpi-val.num', p == null ? '—' : pct(p)),
-      h('span.meta', p == null ? 'Preparación: responde 10 preguntas para medirla' : 'Preparación (aciertos en sus materias)')),
+    p == null
+      ? h('div.carril-cifra', h('span.carril-vacio', 'Aún sin datos'), h('span.meta', 'Tu preparación aparece tras 10 respuestas de este examen.'))
+      : h('div.carril-cifra', h('span.kpi-val.num', pct(p)), h('span.meta', 'Preparación (aciertos en sus materias)')),
     h('div.barra', { 'aria-hidden': 'true' }, h('span', { style: { transform: `scaleX(${p || 0})` } })),
     h('p.meta', ultimo ? `Último simulacro: ${ultimo.puntaje}${ex.id === 'UNACH' ? ' %' : ` / ${ultimo.escala}`}` : 'Sin simulacro aún',
       ex.confirmado ? '' : ' · Reparto por área estimado'),
@@ -163,13 +183,17 @@ function pantallaEntrenar(exId) {
     h('h1.titulo', 'Entrenar'),
     h('p.sub', 'Elige examen y materia. Si fallas, ves la explicación y la pregunta vuelve más tarde.'),
     selectorExamen(ex.id, (id) => { E.ajustar('examen', id); ir(`entrenar/${id}`); }),
+    h('button.btn.primario.ancho', { type: 'button', onclick: () => iniciarSesion(elegirParaEntrenar(preguntasDe(ex), 10), `Mezcla ${ex.id}`) },
+      icono('rayo'), `Mezcla rápida · 10 preguntas`),
     rep.length ? h('button.btn.secundario.ancho', { type: 'button', onclick: () => iniciarSesion(rep, 'Repaso de hoy') },
       icono('repetir'), `Repasos de hoy (${rep.length})`) : null,
+    h('h2.seccion', 'O elige una materia'),
     h('ul.lista-materias', materiasDe(ex).map((m) => {
       const r = E.precision(m.preguntas);
       return h('li', h('button.fila', { type: 'button', onclick: () => elegirTema(m) },
-        h('span.fila-txt', h('span.fila-titulo', m.nombre), h('span.meta', `${m.preguntas.length} preguntas · ${m.temas.length} temas`)),
-        h('span.fila-num.num', r.vistas ? pct(r.pct) : '—'),
+        h('span.fila-txt', h('span.fila-titulo', m.nombre),
+          h('span.meta', r.vistas ? `${pct(r.pct)} de aciertos · ${r.vistas} respuestas` : `Sin empezar · ${m.preguntas.length} preguntas`),
+          r.vistas ? h('span.barra.fina', { 'aria-hidden': 'true' }, h('span', { style: { transform: `scaleX(${r.pct})` } })) : null),
         icono('derecha', 18)));
     })),
   );
