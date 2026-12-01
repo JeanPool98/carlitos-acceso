@@ -2,7 +2,7 @@
 
 Investigación hecha el 30-11-2026. Cada dato lleva su fuente. Lo que no aparece en una fuente oficial va marcado como **no confirmado**. Todas las fechas encontradas son de 2026 y ya pasaron; **las fechas de 2027 no están confirmadas** en ninguna de las tres universidades.
 
-> **Idea clave: son tres exámenes distintos.** Desde la reforma de la SENESCYT de noviembre de 2024, cada universidad pública hace su propia inscripción, evaluación, postulación y asignación de cupos. El Estado (MINEDEC) solo lleva el **Registro Nacional** (obligatorio) y la **aceptación de cupo**. Carlitos debe preparar tres pruebas diferentes.
+> **Idea clave: son tres exámenes distintos.** Cada universidad pública hace su propia inscripción, evaluación, postulación y asignación de cupos; el Estado (MINEDEC) solo lleva el **Registro Nacional** (obligatorio) y la **aceptación de cupo** ([Preguntas frecuentes, MINEDEC, nov. 2026, p. 4](https://admision.educacion.gob.ec/media/2026/11/Preguntas_Frecuentes_Proceso_Acceso.pdf)). La UEB cita como base el Acuerdo SENESCYT-SERESCYT-2024-0055-AC del 27-11-2024, que fijó el peso de la evaluación entre 50 % y 75 % ([UEB, RCU-091, 08-07-2025](https://rdigital.ueb.edu.ec/jspui/bitstream/123456789/8374/1/RCU-091%3b%20Plan%20de%20Admisi%c3%b3n%20PAO%20II%2c%202025%2c%20Carreras%20en%20Modalidad%20Presencial%2c%20H%c3%adbrido%20y%20en%20L%c3%adnea%2c%2008-07-2025%2c%20%28SO.007%29.pdf)). Carlitos debe preparar tres pruebas diferentes.
 
 ## 1. Lo común a las tres (nivel nacional)
 

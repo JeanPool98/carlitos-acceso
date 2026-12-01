@@ -361,6 +361,7 @@ async function empezarSimulacro(ex) {
 }
 
 function pantallaExamen() {
+  clearInterval(reloj); // cada pregunta reinicia el único cronómetro activo
   const sim = E.estado().simEnCurso;
   const ex = examen(sim.examen);
   const n = sim.ids.length;
@@ -450,13 +451,14 @@ function terminarSimulacro() {
   const sim = E.estado().simEnCurso;
   if (!sim) return;
   const r = puntuar(sim);
-  // Cada respuesta cuenta para la estadística (sin XP por pregunta) y las falladas entran a repaso.
+  // Cada respuesta cuenta para la estadística (sin XP por pregunta); las respondidas mal entran a repaso.
+  // Las que quedaron en blanco solo aparecen en «Repasar mis fallos».
+  const respondidas = Object.keys(sim.respuestas).length;
   sim.ids.forEach((id, k) => { if (sim.respuestas[k] != null) E.responder(B.porId.get(id), sim.respuestas[k] === B.porId.get(id).correcta, { xp: false }); });
-  for (const p of r.fallos) if (!E.estado().srs[p.id]) E.estado().srs[p.id] = { caja: 1, vence: E.sumarDias(E.hoy(), 1) };
-  const xp = r.aciertos * 5 + 50;
+  const xp = respondidas ? r.aciertos * 5 + 50 : 0;
   E.sumarXP(xp);
   E.registrarSimulacro({
-    examen: sim.examen, fecha: E.hoy(), aciertos: r.aciertos, total: r.total, puntaje: r.puntaje, escala: r.escala,
+    examen: sim.examen, fecha: E.hoy(), aciertos: r.aciertos, total: r.total, puntaje: r.puntaje, escala: r.escala, respondidas,
     porSeccion: r.porSeccion, fallos: r.fallos.map((p) => p.id), debiles: r.debiles, xp,
     minutos: Math.round((Date.now() - sim.inicio) / 60000),
   });
@@ -531,7 +533,7 @@ function pantallaJuego(id) {
         h('p.sub', record && puntos ? 'Nuevo récord.' : `Récord: ${E.estado().juegos[j.id]}`),
         h('div.kpis.tres', datos.map(([a, b, c]) => kpi(a, b, c)), kpi('XP', `+${xp}`, `Total ${E.estado().xp}`)),
         h('div.acciones',
-          h('button.btn.primario', { type: 'button', onclick: () => pantallaJuego(id) }, 'Jugar otra vez'),
+          h('button.btn.primario', { type: 'button', onclick: () => ir(`juego/${id}`) }, 'Jugar otra vez'),
           h('a.btn.secundario', { href: '#/juegos' }, 'Volver a juegos')));
     },
   });

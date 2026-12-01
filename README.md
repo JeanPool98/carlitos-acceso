@@ -26,8 +26,10 @@ python herramientas/probar_app.py             # con el servidor local en marcha;
 
 ## Obtener el enlace (GitHub Pages, gratis)
 
-1. Crea un repositorio vacío en GitHub (por ejemplo, `carlitos-acceso`) y sube este proyecto: `git remote add origin https://github.com/<tu-usuario>/carlitos-acceso.git` y después `git push -u origin main`.
-2. En GitHub, entra en **Settings → Pages** y, en «Build and deployment», elige **Source: GitHub Actions**.
-3. Abre la pestaña **Actions** y espera a que termine «Publicar en GitHub Pages» (o ejecútalo a mano con «Run workflow»). El enlace queda en `https://<tu-usuario>.github.io/carlitos-acceso/`. Ábrelo en el móvil y elige «Añadir a pantalla de inicio» para instalarla.
+Con una cuenta gratuita, GitHub Pages solo publica desde repositorios **públicos**: el código y el banco de preguntas quedarán visibles (no contienen datos personales; el progreso de Carlitos nunca sale de su teléfono).
+
+1. Crea en GitHub un repositorio público vacío (por ejemplo, `carlitos-acceso`) y, en **Settings → Pages → Build and deployment**, elige **Source: GitHub Actions**.
+2. Sube el proyecto: `git remote add origin https://github.com/<tu-usuario>/carlitos-acceso.git` y `git push -u origin main`. El push lanza el workflow «Publicar en GitHub Pages» (pestaña **Actions**). Si lo subiste antes de hacer el paso 1, ese primer intento falla: ejecútalo otra vez con «Run workflow».
+3. Cuando el workflow termine en verde, el enlace es `https://<tu-usuario>.github.io/carlitos-acceso/`. Ábrelo en el móvil y elige «Añadir a pantalla de inicio» para instalar la app.
 
 Cada `git push` a `main` vuelve a validar el banco y publica la nueva versión. Si cambias archivos de la app, sube también el número de `VERSION` en `sw.js` para que los teléfonos descarguen la actualización.

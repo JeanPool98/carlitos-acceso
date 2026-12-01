@@ -116,18 +116,33 @@ with sync_playwright() as p:
     pg.get_by_role('button', name='Repasar mis fallos').click()
     expect(pg.locator('.enunciado')).to_be_visible()
     ok('«Repasar mis fallos» abre Entrenar con los fallos')
-    for ex, crono, unidad, n in (('UEB', '2:00:00', '/ 100', 100), ('UNACH', '1:30:00', '%', 80)):
-        pg.goto(URL + '#/simulacro')
-        pg.locator(f'[data-empezar="{ex}"]').click()
-        expect(pg.locator('.crono')).to_have_text(crono)
-        expect(pg.locator('.pregunta .meta')).to_contain_text(f'de {n}')
-        pg.get_by_role('button', name='Mapa de preguntas').click()
-        pg.get_by_role('button', name='Terminar simulacro').click()
-        pg.locator('.capa [data-accion="si"]').click()
-        expect(pg.locator('h1')).to_have_text(f'Resultado {ex}')
-        expect(pg.locator('.barras li')).to_have_count(4)
-        expect(pg.locator('.cifra-grande')).to_contain_text(unidad)
-    ok('Simulacros UEB (100 preguntas, 120 min) y UNACH (80, 90 min) con su estructura')
+    # UNACH: se termina a mano sin responder.
+    pg.goto(URL + '#/simulacro')
+    pg.locator('[data-empezar="UNACH"]').click()
+    expect(pg.locator('.crono')).to_have_text('1:30:00')
+    expect(pg.locator('.pregunta .meta')).to_contain_text('de 80')
+    pg.get_by_role('button', name='Mapa de preguntas').click()
+    pg.get_by_role('button', name='Terminar simulacro').click()
+    pg.locator('.capa [data-accion="si"]').click()
+    expect(pg.locator('h1')).to_have_text('Resultado UNACH')
+    expect(pg.locator('.barras li')).to_have_count(4)
+    expect(pg.locator('.cifra-grande')).to_contain_text('%')
+    # UEB: se navega entre preguntas y se deja agotar el tiempo (el cronómetro no debe duplicarse).
+    pg.goto(URL + '#/simulacro')
+    pg.locator('[data-empezar="UEB"]').click()
+    expect(pg.locator('.crono')).to_have_text('2:00:00')
+    expect(pg.locator('.pregunta .meta')).to_contain_text('de 100')
+    for _ in range(4):
+        pg.get_by_role('button', name='Siguiente').click()
+    pg.get_by_role('button', name='Anterior').click()
+    pg.clock.fast_forward('01:31:00')
+    expect(pg.locator('h1')).to_have_text('Simulacro UEB')
+    pg.clock.fast_forward('00:30:00')
+    expect(pg.locator('h1')).to_have_text('Resultado UEB')
+    expect(pg.locator('.barras li')).to_have_count(4)
+    expect(pg.locator('.cifra-grande')).to_contain_text('/ 100')
+    assert len(pg.evaluate("JSON.parse(localStorage.getItem('carlitos-acceso:v1')).simulacros")) == 3
+    ok('Simulacros UNACH (80, 90 min) y UEB (100, 120 min); el de UEB termina solo al agotarse el tiempo')
 
     # ---------- Juegos ----------
     limpio(pg)
@@ -156,7 +171,10 @@ with sync_playwright() as p:
         opcion(pg, correcta_de(pg)['correcta'], buena=False).click()
         pg.wait_for_timeout(1300)
     expect(pg.locator('h1')).to_have_text('Sin vidas')
-    ok('Racha de vidas arranca y termina al perder 3 vidas')
+    pg.get_by_role('button', name='Jugar otra vez').click()
+    expect(pg.locator('body')).to_have_class('enfoque')
+    expect(pg.locator('.nav')).to_be_hidden()
+    ok('Racha de vidas arranca y termina al perder 3 vidas; «Jugar otra vez» vuelve a pantalla completa')
 
     # ---------- Inicio con progreso, tema oscuro ----------
     pg.goto(URL + '#/')

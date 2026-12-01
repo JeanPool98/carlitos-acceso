@@ -68,8 +68,9 @@ export function juegoRelampago(cont, ctx) {
 
 // ---------- Emparejar: término ↔ pregunta, 3 rondas de 4 ----------
 export function juegoEmparejar(cont, ctx) {
-  const RONDAS = 3, POR_RONDA = 4;
-  const pares = paresEmparejar(RONDAS * POR_RONDA);
+  const POR_RONDA = 4;
+  const pares = paresEmparejar(3 * POR_RONDA);
+  const RONDAS = Math.max(1, Math.floor(pares.length / POR_RONDA)); // 3 con el banco actual
   const inicio = Date.now();
   let ronda = 0, errores = 0, hechos = 0, selT = null, selD = null;
 
